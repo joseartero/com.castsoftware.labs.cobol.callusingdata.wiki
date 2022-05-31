@@ -32,6 +32,7 @@ When your application contains COBOL programs executing CALL USING statements an
 This extension is compatible with all AIP versions 8.3.0 and above. And will be also in future versions.   
 It has been tested with AIP 8.3.44.   
 It requires com.castsoftware.mainframe extension version 1.0.18-funcrel or later.
+
 It relies on Extension SDK.
 
 <a name="SupportedDBMS"></a>
@@ -51,7 +52,7 @@ Once registered, this extension is integrated to the normal process of CAST Anal
 
 Configuration requirements: 
 - One of the "Save data..." option has to be selected in the Mainframe Analysis Configuration
-Note that "Save data found in copybooks" is not needed.
+- Note that "Save data found in copybooks" is not needed.
 
 ![Required analysis option "Data to generate"](https://github.com/joseartero/com.castsoftware.labs.cobol.callusingdata/blob/c09f81158b9a2f5cb6511419c502beb093f3671b/MainframeAnalysisOptions.png)
 
@@ -61,21 +62,19 @@ Note that "Save data found in copybooks" is not needed.
 <a name="preparation"></a>
 ## Source preparation and analysis configuration instructions
 
-Perform a normal Mainframe Analyzers analysis for the COBOL part.   
+Perform a normal Mainframe Analyzers analysis.   
 
 <a name="Analysis"></a>
 ## Analysis processing
 
-Analysis will be conducted as follow:       
-At End of analysis, the Extension point End Application is launched.   
+At End of the analysis, the Extension Point "End Application" is launched.   
 
 <a name="Checks"></a>
 ## Checks to be performed upon analysis
 
 As for any analysis, the following checks must be performed in order to ensure correct results:       
 * Check the logs described below:   
-Application Extension log : check for any syntax error   (Python Traceback) 
-     this log is stored in Log folder, along with the RPG and Mainframe jobs logs 
+Application Extension log : check for any syntax error (Python Traceback), report on number of links created.
 
 ![Sample log with correct execution and links found](https://github.com/joseartero/com.castsoftware.labs.cobol.callusingdata/blob/53bbdb5ae340f7e86c1ddc8dc1d5f61f3d8e5240/LogFileSample.png)
 
@@ -93,9 +92,6 @@ New links will be created.
 ## Sample graphical view in Enlighten
 
 ![Sample graphical view showing the referencing and referenced data](https://github.com/joseartero/com.castsoftware.labs.cobol.callusingdata/blob/53bbdb5ae340f7e86c1ddc8dc1d5f61f3d8e5240/LinksCreatedView.png)
-
-The extension is responsible for the useLink (U) from CL400 Program to COBOL Program (top of graphical view).
-It also creates the matchLink (X) from COBOL Program to DDS400 LF and PF (bottom of graphical view).
 
 
 <a name="rules"></a>
