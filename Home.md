@@ -20,7 +20,7 @@ The extension is published under GNU LGPL v3 open source license
 
 <a name="introduction"></a>
 # Introduction 
-This extension helps understand the Cobol Data interface used by two Cobol Programs that are calling each other with a CALL USING statement: it will create REFER links between the matching Cobol Data items on callee and caller side.   
+This extension helps understand the Cobol Data interface used by two Cobol Programs that are calling each other with a CALL USING statement (ie. parameters): it will create REFER links between the matching Cobol Data items on callee and caller side.   
 
 <a name="situation"></a>
 # In what situation should you install this extension?
