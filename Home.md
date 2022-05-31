@@ -110,16 +110,26 @@ none
 <a name="Limitations"></a>
 # Limitations and potential enhancements
 REFER Links get created only between levels of data structures where number of elements in caller and calle side are matching.
+
 For instance, 
 On caller side:
-   01 CALLER-A
-      02 CALLER-AA PIC XXX
-      02 CALLER-AB PIC XXX
+
+01 CALLER-A
+
+02 CALLER-AA PIC XXX
+
+02 CALLER-AB PIC XXX
+
 On callee side:
-   01 CALLEE-B
-      02 CALLER-BB PIC XXX
-At level 02, number of items do not match, only level 01 items will be matched and link created will be on that level only:
-CALLEE-B -REFER-> CALLER-A
+
+01 CALLEE-B
+
+02 CALLER-BB PIC XXX
+
+At level 02, number of items do not match. Therefore, only level 01 items will be matched and linked:
+
+CALLEE-B   --REFER-->   CALLER-A
+
 
 <a name="RN"></a>
 # Release Notes
