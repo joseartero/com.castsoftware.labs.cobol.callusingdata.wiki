@@ -109,10 +109,9 @@ none
 
 <a name="Limitations"></a>
 # Limitations and potential enhancements
-REFER Links get created only between levels of data structures where number of elements in caller and calle side are matching.
+REFER Links get created only between levels of data structures where number of elements in caller and callee side are matching.
 
-For instance, 
-On caller side:
+For instance, if on caller side we have:
 
 01 CALLER-A
 
@@ -120,7 +119,7 @@ On caller side:
 
 02 CALLER-AB PIC XXX
 
-On callee side:
+And on callee side:
 
 01 CALLEE-B
 
