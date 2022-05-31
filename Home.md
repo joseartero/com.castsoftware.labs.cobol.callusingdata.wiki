@@ -51,7 +51,7 @@ This extension is compatible with the following DBMS servers (hosting the Analys
 Once registered, this extension is integrated to the normal process of CAST Analysis.  
 
 Configuration requirements: 
-- One of the "Save data..." option has to be selected in the Mainframe Analysis Configuration
+- One of the "Save data..." option has to be selected in the Mainframe Analysis Configuration as highlighted in yellow on the drop-down list below
 - Note that "Save data found in copybooks" is not needed.
 
 ![Required analysis option "Data to generate"](https://github.com/joseartero/com.castsoftware.labs.cobol.callusingdata/blob/c09f81158b9a2f5cb6511419c502beb093f3671b/MainframeAnalysisOptions.png)
