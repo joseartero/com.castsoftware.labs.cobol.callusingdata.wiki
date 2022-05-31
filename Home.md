@@ -1,5 +1,5 @@
 Welcome to the com.castsoftware.labs.cobol.callusingdata wiki!
->Warning: The Extension described in this document is delivered as-is. This Extension is made available by CAST User Community and governed by Open Source License. Please consider all necessary steps to validate and to test the Extension in your environment before using it in production.        
+>Warning: The Extension described in this document is delivered as-is. This Extension is made available by CAST Labs and governed by Open Source License. Please consider all necessary steps to validate and to test the Extension in your environment before using it in production.        
 The extension is published under GNU LGPL v3 open source license
 
 # Table of content
@@ -9,37 +9,29 @@ The extension is published under GNU LGPL v3 open source license
 - [Supported DBMS servers](#SupportedDBMS)
 - [Configuration instructions](#Configuration)
 - [Operation instructions](#Operation)
-   - [Source preparation and analysis configuration instructions](#preparation)
    - [Analysis processing](#Analysis)
    - [Checks to be performed upon analysis](#Checks)
 - [What results can you expect?](#expect)
-   - [List of custom objects](#objects)
    - [List of links between custom objects](#links)
    - [Sample graphical view in Enlighten](#graphical)
-   - [List of quality rules](#rules)
 - [Known issues](#KnownIssues)
 - [Limitations and potential enhancements](#Limitations)
 - [Release Notes](#RN)
 
 <a name="introduction"></a>
 # Introduction 
-This extension provides tooling for application running on IBM i, especially when RPG, COBOL and DDS are involved.   
+This extension helps understand the Cobol Data interface used by two Cobol Programs that are calling each other with a CALL USING statement: it will create REFER links between the matching Cobol Data items on callee and caller side.   
 
 <a name="situation"></a>
 # In what situation should you install this extension?
-a) When your application contains COBOL programs running on IBM i (aka AS/400, System i), and CL program + DDS400 source code is delivered too.  
-Sample source code delivery:   
-![Sample COBOL , CL and DDS400 source code delivered](https://raw.githubusercontent.com/CAST-Extend/com.castsoftware.labs.tools.for.ibm.i/main/source_files_delivered.png)   
-b) When your application contains RPG IV source code, and willing to capture more links than official release 2.0.6 and 2.0.7.   The provided patch fixes for several critical issues related to link creation.    
-
+When your application contains COBOL programs executing CALL USING statements and in situations where you need to understand the data being shared between programs via those calls, for instance to .
 
 <a name="AIPcompatibility"></a>
 # CAST AIP versions compatibility
 
-This extension is compatible with all AIP versions 8.3.3 and above. And will be also in future versions.   
-It has been tested with AIP 8.3.29 and AIP 8.3.33.   
-It is compatible with **RPG Analyzers 2.0.x**
-It is _not yet compatible RPG Analyzers 3.1.x_, because the LF and PF and now managed by SQL Analyzer, leading to different object types (Db2 for i Table and Db2 for i View).
+This extension is compatible with all AIP versions 8.3.0 and above. And will be also in future versions.   
+It has been tested with AIP 8.3.44.   
+It requires com.castsoftware.mainframe extension version 1.0.18-funcrel or later.
 It relies on Extension SDK.
 
 <a name="SupportedDBMS"></a>
@@ -55,16 +47,13 @@ This extension is compatible with the following DBMS servers (hosting the Analys
 <a name="Configuration"></a>
 # Configuration instructions
 
-Once registered, this extension is integrated to the normal process of CAST analysis.  
+Once registered, this extension is integrated to the normal process of CAST Analysis.  
 
-This configuration is not plug-and-play. 
-For CL to COBOL links create a dependency between the 2 Analysis Units : RPG Analyzers (5 metamodels) analysis unit calls the Mainframe Analysis Unit COBOL programs as follow:   
+Configuration requirements: 
+- A "Save data..." option has to be selected in the Mainframe Analysis Configuration
+Note that "Save data found in copybooks" is not needed.
 
-Add manually a dependency from RPG analysis unit to Mainframe analysis unit.   
-![Manual dependency set for External link engine](https://raw.githubusercontent.com/CAST-Extend/com.castsoftware.labs.tools.for.ibm.i/main/CL%20to%20MAINFRAME%20dependency.png)
-
-For COBOL to DDS links, this is automatic (does not require a dependency).      
-For RPG patch installation, **copy** the file `RPG400LanguagePattern.xml` delivered in `com.castsoftware.labs.tools.for.ibm.i\9. RPG Analyzers patches\2.0.8-beta3` to `C:\ProgramData\CAST\CAST\Extensions\com.castsoftware.rpg.2.0.7\Configuration\Languages\RPG400`   .
+![Required analysis option "Data to generate"](https://github.com/joseartero/com.castsoftware.labs.cobol.callusingdata/blob/c09f81158b9a2f5cb6511419c502beb093f3671b/MainframeAnalysisOptions.png)
 
 <a name="Operation"></a>
 # Operation instructions
@@ -90,11 +79,7 @@ As for any analysis, the following checks must be performed in order to ensure c
 Application Extension log : check for any syntax error   (Python Traceback) 
      this log is stored in Log folder, along with the RPG and Mainframe jobs logs 
 
-Application Extension log location (when run from CMS):
-![CMS execute Analysis task dialog](https://raw.githubusercontent.com/CAST-Extend/com.castsoftware.labs.tools.for.ibm.i/main/Run_analysis_pointer_to_log.png)
-
-![Sample log with correct execution and links found](https://raw.githubusercontent.com/CAST-Extend/com.castsoftware.labs.tools.for.ibm.i/main/ApplicationExtensions_log_OK.png)
-
+![Sample log with correct execution and links found](https://github.com/joseartero/com.castsoftware.labs.cobol.callusingdata/blob/53bbdb5ae340f7e86c1ddc8dc1d5f61f3d8e5240/LogFileSample.png)
 
 <a name="expect"></a>
 # What results can you expect?
@@ -104,13 +89,12 @@ New links will be created.
 ## List of links between custom objects
 | link type       | Caller type     | Callee type     | Comment                                                         | 
 | ----------------|:----------------|:----------------|:----------------------------------------------------------------|
-| matchLink       | COBOL Program  |  DDS400 LF and PF |  Match link (X) is used since caller and callee are the same object                |
-| useLink         | CL400 Program  |  COBOL Program    |  Created as unsure link (to be reviewed in DLM) by a dependency to be set manually |
-
+| REFER           | COBOL Data      | COBOL Data      |  REFER link between the Cobol Data defined in the caller        |
+|                 |                 |                 |  and referenced in the callee as a parameter                    |
 <a name="graphical"></a>
 ## Sample graphical view in Enlighten
 
-![Sample graphical view showing the CL to COBOL link (Use) and COBOL to DDS400 links (Match)](https://raw.githubusercontent.com/CAST-Extend/com.castsoftware.labs.tools.for.ibm.i/main/E2E%20view%20with%203%20metamodels.png)
+![Sample graphical view showing the referencing and referenced data](https://github.com/joseartero/com.castsoftware.labs.cobol.callusingdata/blob/53bbdb5ae340f7e86c1ddc8dc1d5f61f3d8e5240/LinksCreatedView.png)
 
 The extension is responsible for the useLink (U) from CL400 Program to COBOL Program (top of graphical view).
 It also creates the matchLink (X) from COBOL Program to DDS400 LF and PF (bottom of graphical view).
