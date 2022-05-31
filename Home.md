@@ -24,7 +24,7 @@ This extension helps understand the Cobol Data interface used by two Cobol Progr
 
 <a name="situation"></a>
 # In what situation should you install this extension?
-When your application contains COBOL programs executing CALL USING statements and in situations where you need to understand the data being shared between programs via those calls, for instance to .
+When your application contains COBOL programs executing CALL USING statements and in situations where you need to understand the data being shared between programs via those calls.
 
 <a name="AIPcompatibility"></a>
 # CAST AIP versions compatibility
@@ -50,7 +50,7 @@ This extension is compatible with the following DBMS servers (hosting the Analys
 Once registered, this extension is integrated to the normal process of CAST Analysis.  
 
 Configuration requirements: 
-- A "Save data..." option has to be selected in the Mainframe Analysis Configuration
+- One of the "Save data..." option has to be selected in the Mainframe Analysis Configuration
 Note that "Save data found in copybooks" is not needed.
 
 ![Required analysis option "Data to generate"](https://github.com/joseartero/com.castsoftware.labs.cobol.callusingdata/blob/c09f81158b9a2f5cb6511419c502beb093f3671b/MainframeAnalysisOptions.png)
@@ -62,14 +62,12 @@ Note that "Save data found in copybooks" is not needed.
 ## Source preparation and analysis configuration instructions
 
 Perform a normal Mainframe Analyzers analysis for the COBOL part.   
-Perform a normal IBM RPG Analyzer analysis (Product extension) for the CL400 and DDS400 part.   
 
 <a name="Analysis"></a>
 ## Analysis processing
 
 Analysis will be conducted as follow:       
-At End of analysis (Mainframe analyzer and RPG Universal Analyzer + any other analysis unit will have already run), the Extension point End Application is launched.   
-There the com.castsoftware.labs.tools.foribm.i extension will link CL and called COBOL programs, as well as COBOL File links and DDS400  objects of same name.
+At End of analysis, the Extension point End Application is launched.   
 
 <a name="Checks"></a>
 ## Checks to be performed upon analysis
@@ -89,8 +87,8 @@ New links will be created.
 ## List of links between custom objects
 | link type       | Caller type     | Callee type     | Comment                                                         | 
 | ----------------|:----------------|:----------------|:----------------------------------------------------------------|
-| REFER           | COBOL Data      | COBOL Data      |  REFER link between the Cobol Data defined in the caller        |
-|                 |                 |                 |  and referenced in the callee as a parameter                    |
+| REFER           | COBOL Data      | COBOL Data      |  REFER link between the Cobol Data defined in the Linkage Section of the callee and the referenced one defined in the caller |
+
 <a name="graphical"></a>
 ## Sample graphical view in Enlighten
 
@@ -99,6 +97,7 @@ New links will be created.
 The extension is responsible for the useLink (U) from CL400 Program to COBOL Program (top of graphical view).
 It also creates the matchLink (X) from COBOL Program to DDS400 LF and PF (bottom of graphical view).
 
+
 <a name="rules"></a>
 ## List of quality rules
 none
@@ -106,19 +105,21 @@ none
 
 <a name="KnownIssues"></a>
 # Known issues
-
-- The CLOC report does identify **a lot of commented code, especially for RPG400 and CL400**. Consider this is code, and so make the sum comment + code to have an idea of the size of the code.   
-This is a known limitation from CLOC tool itself : See [Limitations](http://cloc.sourceforge.net/#Limitations).  
-Limitation persists even after addition of new command line parameter `--strip-str-comments` with cloc-1.88. It gives same LoC count as current config.      
+none     
 
 <a name="Limitations"></a>
 # Limitations and potential enhancements
-
-- CL to COBOL : Pattern for CALL MY_LIB/MY_PROG not supported by standard dependency ? TO BE INVESTIGATED
-      However, a assured Calllink would be better than the unsure Uselink created by RPG AU to Mainframe AU dependency  
-- COBOL to DDS400 : other types of files (Printer file not supported in v1.1.0 --> TO DO in next release.   
-- SQL Analyzer objects : when using RPG Analyzer 3.1 branch, the SQL Analyzer must be used for DDS/DDL analysis: supported since Version 1.4.2     
-- Add bookmark to the link created : create_link('matchLink', cobol_FileLink, lf_or_pf)  allow now a last parameter : Bookmark   
+REFER Links get created only between levels of data structures where number of elements in caller and calle side are matching.
+For instance, 
+On caller side:
+   01 CALLER-A
+      02 CALLER-AA PIC XXX
+      02 CALLER-AB PIC XXX
+On callee side:
+   01 CALLEE-B
+      02 CALLER-BB PIC XXX
+At level 02, number of items do not match, only level 01 items will be matched and link created will be on that level only:
+CALLEE-B -REFER-> CALLER-A
 
 <a name="RN"></a>
 # Release Notes
